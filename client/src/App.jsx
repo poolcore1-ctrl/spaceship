@@ -15,6 +15,7 @@ export default function App() {
 
   const [mode, setMode] = useState('peers');
   const [intro, setIntro] = useState(!window.localStorage.getItem(storageKey + ':name'));
+  const [railOpen, setRailOpen] = useState(false);
 
   const resetDoc = () => {
     if (confirm('Clear the shared document? Everyone loses this content.')) {
@@ -24,7 +25,7 @@ export default function App() {
 
   return (
     <div className="app">
-      <Top s={s} slug={slug} onReset={resetDoc} />
+      <Top s={s} slug={slug} onReset={resetDoc} railOpen={railOpen} onToggleRail={() => setRailOpen((o) => !o)} />
 
       <div className="layout">
         <main className="editor-pane">
@@ -51,15 +52,16 @@ export default function App() {
           )}
         </main>
 
-        <aside className="rail">
+        <aside className={`rail${railOpen ? ' open' : ''}`}>
           <div className="tabs">
-            <button className={mode === 'peers' ? 'tab on' : 'tab'} onClick={() => setMode('peers')}>Peers <span>{s.peers.length}</span></button>
-            <button className={mode === 'chat' ? 'tab on' : 'tab'} onClick={() => setMode('chat')}>Chat</button>
-            <button className={mode === 'me' ? 'tab on' : 'tab'} onClick={() => setMode('me')}>You</button>
+            <button className={mode === 'peers' ? 'tab on' : 'tab'} onClick={() => { setMode('peers'); setRailOpen(false); }}>Peers <span>{s.peers.length}</span></button>
+            <button className={mode === 'chat' ? 'tab on' : 'tab'} onClick={() => { setMode('chat'); setRailOpen(false); }}>Chat</button>
+            <button className={mode === 'me' ? 'tab on' : 'tab'} onClick={() => { setMode('me'); setRailOpen(false); }}>You</button>
           </div>
           {mode === 'peers' ? <Peers s={s} /> : mode === 'chat' ? <Chat s={s} /> : <Me s={s} />}
           {intro && <Intro s={s} storageKey={storageKey} onDone={() => setIntro(false)} />}
         </aside>
+        {railOpen && <button className="rail-backdrop" aria-label="Close sidebar" onClick={() => setRailOpen(false)} />}
       </div>
 
       <StatusLine s={s} slug={slug} />
@@ -67,7 +69,7 @@ export default function App() {
   );
 }
 
-function Top({ s, slug, onReset }) {
+function Top({ s, slug, onReset, railOpen, onToggleRail }) {
   const origin = `${window.location.protocol}//${window.location.host}`;
   const link = `${origin}/${slug}`;
   const [copied, setCopied] = useState(false);
@@ -82,6 +84,7 @@ function Top({ s, slug, onReset }) {
   };
   return (
     <header className="bar">
+      <button className="menu-btn" aria-label="Toggle sidebar" aria-expanded={railOpen} onClick={onToggleRail}>{railOpen ? '✕' : '☰'}</button>
       <div className="brand"><span className="logo">S</span>Spaceship</div>
       <input
         className="title-input"

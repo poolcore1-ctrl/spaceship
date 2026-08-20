@@ -60,6 +60,15 @@ button:disabled { cursor: not-allowed; opacity: .55; }
 .primary:hover:not(:disabled) { filter: brightness(1.06); }
 .primary.full { width: 100%; height: 42px; }
 
+/* Mobile-only controls (hidden on desktop) */
+.menu-btn {
+  display: none; align-items: center; justify-content: center;
+  width: 36px; height: 36px; flex: 0 0 36px; padding: 0;
+  background: var(--surface-2); color: var(--ink); border: 1px solid var(--line);
+  border-radius: 7px; cursor: pointer; font-size: 18px; line-height: 1;
+}
+.rail-backdrop { display: none; }
+
 .layout { flex: 1 1 auto; display: grid; grid-template-columns: minmax(0, 1fr) 300px; min-height: 0; }
 .editor-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg); }
 .editor-heading {
@@ -150,15 +159,33 @@ button:disabled { cursor: not-allowed; opacity: .55; }
   .bar { flex-wrap: wrap; height: auto; }
   .brand { flex: 1 0 auto; }
   .title-input { order: 2; flex: 1 1 100%; }
-  .layout { grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) 260px; }
-  .rail { border-left: 0; border-top: 1px solid var(--line); }
+  .menu-btn { display: inline-flex; }
+  .layout { display: block; position: relative; }
+  .editor-pane { height: 100%; }
+
+  .rail {
+    position: fixed; top: 0; right: 0; bottom: 0; z-index: 80;
+    width: min(320px, 86vw); border-left: 1px solid var(--line); border-top: 0;
+    transform: translateX(102%); transition: transform .26s cubic-bezier(.4, 0, .2, 1);
+    box-shadow: none;
+  }
+  .rail.open { transform: translateX(0); box-shadow: -18px 0 48px rgba(0, 0, 0, .5); }
+  .rail-backdrop {
+    display: block; position: fixed; inset: 0; z-index: 75;
+    background: rgba(8, 10, 12, .55); border: 0; padding: 0; cursor: default;
+  }
+  /* mobile: keep right border, drawer handles layout */
   .statusbar { display: none; }
 }
 
 @media (max-width: 560px) {
   .slug, .live { display: none; }
+  .bar .ghost { display: none; }
   .ghost, .primary, .lang { height: 34px; padding-inline: 9px; }
   .editor-heading { min-height: 62px; padding: 11px 12px; }
   .editor-heading h1 { font-size: 17px; }
-  .layout { grid-template-rows: minmax(0, 1fr) 230px; }
+  .brand { font-size: 14px; }
+  .rail { width: min(300px, 92vw); }
+  .intro-card { padding: 22px 18px; }
+  .swatches.big { grid-template-columns: repeat(auto-fill, 34px); }
 }
