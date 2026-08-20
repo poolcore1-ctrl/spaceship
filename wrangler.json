@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/cloudflare/workers-sdk/main/schema/mappings/wrangler.json/cli.schema.json",
+  "name": "codespace",
+  "main": "server/index.ts",
+  "compatibility_date": "2025-09-24",
+  "observability": {
+    "enabled": true
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "class_name": "Session",
+        "name": "ROOMS"
+      }
+    ]
+  },
+  "exports": {
+    "Session": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  },
+  "workers_dev": true
+}

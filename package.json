@@ -1,0 +1,18 @@
+{
+    "name": "SPACESHIP",
+    "title": "Spaceship - realtime code sharing on Cloudflare Workers",
+    "version": "0.1.0",
+    "description": "Peer-to-peer session-based code sharing. No database - state lives in Cloudflare Durable Objects.",
+    "type": "module",
+    "scripts": {
+        "dev": "npm run build && wrangler dev",
+        "build": "npm run build:server",
+        "build:server": "node scripts/build.mjs",
+        "deploy": "npm run build && wrangler deploy"
+    },
+    "devDependencies": {
+        "@cloudflare/workers-types": "^5.20260815.1",
+        "typescript": "^7.0.2",
+        "wrangler": "^4.0.0"
+    }
+}

@@ -1,0 +1,17 @@
+{
+  "compilerOptions": {
+    "allowJs": false,
+    "lib": ["ES2022"],
+    "module": "esnext",
+    "target": "esnext",
+    "moduleResolution": "bundler",
+    "types": ["@cloudflare/workers-types"],
+    "strict": true,
+    "skipLibCheck": true,
+    "allowUnreachableCode": false,
+    "verbatimModuleSyntax": true
+  },
+  "include": ["server/**/*.ts"],
+  "exclude": ["client", "node_modules", ".wrangler"]
+}
+

@@ -1,0 +1,10 @@
+# build output
+client/dist/
+
+# node
+node_modules/
+
+# wrangler
+.wrangler/
+wrangler-dev*.log
+wrangler-*.log
