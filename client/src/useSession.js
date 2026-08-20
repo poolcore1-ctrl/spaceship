@@ -58,6 +58,7 @@ export function useSession(slug, localStorageName) {
           setSession({ code: m.code || '', title: m.title || '', language: m.language || 'javascript' });
           setMe(profile);
           setPeers(normalizePeers(m.peers));
+          setChat(Array.isArray(m.chat) ? m.chat.slice(-200) : []);
           if (stored && stored !== m.name) sendRef.current({ type: 'name', name: stored });
           break;
         }
@@ -90,7 +91,7 @@ export function useSession(slug, localStorageName) {
           setSession((s) => (s ? { ...s, language: m.language || 'javascript' } : s));
           break;
         case 'chat':
-          setChat((c) => [...c.slice(-199), m]);
+          setChat((c) => [...c.slice(-199), m.message]);
           break;
         case 'system':
           setSystem((s) => [...s.slice(-49), m]);

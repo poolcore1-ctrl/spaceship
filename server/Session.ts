@@ -20,11 +20,21 @@ const LANGUAGES = new Set([
   'go', 'rust', 'json', 'html', 'css', 'sql',
 ]);
 
+export interface ChatMessage {
+  from: { id: string; name: string; color: string };
+  text: string;
+  at: number;
+}
+
+export const MAX_CHAT = 1000;
 export class Session extends DurableObject {
   code = '// Welcome to Spaceship\n// Everything you type syncs live to every peer.\n';
   title = 'A new idea';
   language = 'javascript';
   touched = Date.now();
+
+  // Chat lives in DO state too - same lifetime as the code, not bound to peers.
+  chat: ChatMessage[] = [];
 
   private rooms: Map<WebSocket, PeerInfo> = new Map();
 
@@ -84,6 +94,7 @@ export class Session extends DurableObject {
       name: info.name,
       color: info.color,
       peers: this.peerList(),
+      chat: this.chat,
     });
     this.broadcast({ type: 'system', text: `${info.name} joined`, tone: 'join' }, info.id);
     this.broadcastPeers();
@@ -152,12 +163,16 @@ export class Session extends DurableObject {
       case 'chat': {
         const text = String(msg.text || '').trim().slice(0, 500);
         if (!text) break;
-        this.broadcast({
-          type: 'chat',
+        const message: ChatMessage = {
           from: { id: info.id, name: info.name, color: info.color },
           text,
           at: Date.now(),
-        });
+        };
+        // Store in DO state so chat lives as long as the code - it is NOT
+        // removed when a peer leaves.
+        this.chat.push(message);
+        if (this.chat.length > MAX_CHAT) this.chat.splice(0, this.chat.length - MAX_CHAT);
+        this.broadcast({ type: 'chat', message });
         break;
       }
       case 'ping':

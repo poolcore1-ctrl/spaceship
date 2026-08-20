@@ -54,9 +54,9 @@ export default function App() {
 
         <aside className={`rail${railOpen ? ' open' : ''}`}>
           <div className="tabs">
-            <button className={mode === 'peers' ? 'tab on' : 'tab'} onClick={() => { setMode('peers'); setRailOpen(false); }}>Peers <span>{s.peers.length}</span></button>
-            <button className={mode === 'chat' ? 'tab on' : 'tab'} onClick={() => { setMode('chat'); setRailOpen(false); }}>Chat</button>
-            <button className={mode === 'me' ? 'tab on' : 'tab'} onClick={() => { setMode('me'); setRailOpen(false); }}>You</button>
+            <button className={mode === 'peers' ? 'tab on' : 'tab'} onClick={() => setMode('peers')}>Peers <span>{s.peers.length}</span></button>
+            <button className={mode === 'chat' ? 'tab on' : 'tab'} onClick={() => setMode('chat')}>Chat</button>
+            <button className={mode === 'me' ? 'tab on' : 'tab'} onClick={() => setMode('me')}>You</button>
           </div>
           {mode === 'peers' ? <Peers s={s} /> : mode === 'chat' ? <Chat s={s} /> : <Me s={s} />}
           {intro && <Intro s={s} storageKey={storageKey} onDone={() => setIntro(false)} />}
